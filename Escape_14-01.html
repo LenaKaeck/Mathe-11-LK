@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔒 Escape · OptiLock 3000</title><style>
+:root{--ink:#1d2433;--mute:#5b6578;--line:#d9dee8;--bg:#f6f7fb;--card:#fff;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d7a46;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fff4dc;--s1:#2e7d32;--s2:#ef6c00;--s3:#c62828}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header.top{background:#16325c;color:#fff;padding:18px 28px 14px}
+header.top h1{margin:0;font-size:1.55rem;font-weight:650}
+header.top .sub{opacity:.85;margin-top:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar .sp{flex:1}
+button,.btn{font:inherit;font-size:.92rem;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--acc);color:var(--acc)}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1060px;margin:0 auto;padding:20px 22px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:16px 0}
+.goal{border-left:6px solid var(--acc)}
+.goal h2,.box h2{margin:.1em 0 .4em;font-size:1.15rem}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+.task.done{border-color:var(--ok)}
+.task>.th{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:#fbfcfe}
+.task>.th h3{margin:0;font-size:1.08rem;flex:1}
+.stars{font-weight:700;letter-spacing:1px;white-space:nowrap}
+.stars.s1{color:var(--s1)}.stars.s2{color:var(--s2)}.stars.s3{color:var(--s3)}
+.tb{padding:14px 18px}
+.tb .txt{display:flex;gap:18px;align-items:flex-start}
+.tb .txt .t{flex:1}
+.tb img{max-width:260px;max-height:230px;border:1px solid var(--line);border-radius:8px;background:#fff}
+ol.parts{list-style:none;padding:0;margin:.6em 0}
+ol.parts li{display:flex;gap:10px;margin:.35em 0}
+ol.parts li b.l{min-width:1.6em}
+.op{font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.panel{margin-top:12px;border-radius:10px;padding:12px 14px;display:none}
+.panel.show{display:block}
+.hint{background:var(--warnbg);border:1px solid #f0d9a6}
+.hint .h{margin:.3em 0;padding-left:10px;border-left:3px solid #e0b45a}
+.sol{background:var(--okbg);border:1px solid #b9dcc6}
+.chk{background:var(--acc2);border:1px solid #c6d8f5}
+.chk .row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.chk input{font:inherit;width:120px;padding:4px 8px;border:1px solid var(--line);border-radius:6px}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.exp{background:#f3f5fa;border:1px solid var(--line)}
+.exp .ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.exp input[type=range]{flex:1;min-width:220px}
+.exp canvas{width:100%;max-width:640px;height:260px;background:#fff;border:1px solid var(--line);border-radius:8px;margin-top:8px;display:block}
+.val{font-variant-numeric:tabular-nums;font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 2px}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.sq>span{border-top:1px solid currentColor;padding:0 2px}
+.math{font-family:"Cambria Math","Times New Roman",serif;font-size:1.05em}
+i.v{font-family:"Cambria Math","Times New Roman",serif}
+.schema ol{margin:.3em 0 0;padding-left:1.4em}
+.schema li{margin:.25em 0}
+.schema li span{color:var(--mute)}
+.done-lbl{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--mute);cursor:pointer;user-select:none}
+.done-lbl input{width:18px;height:18px}
+.prog{font-weight:600}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.2em;text-align:center}
+.timer.end{color:var(--bad)}
+.muted{color:var(--mute)}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--acc2);color:var(--acc);font-size:.85rem;font-weight:600}
+table.tbl{border-collapse:collapse;width:100%}
+table.tbl td,table.tbl th{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+table.tbl th{background:#eef2f8}
+footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px}
+@media (max-width:720px){.tb .txt{flex-direction:column}.tb img{max-width:100%}}
+@media print{.bar,.tools,.panel{display:none!important}header.top{background:#fff;color:#000}.task{break-inside:avoid}}
+</style></head>
+<body>
+<header class="top"><h1>🔒 Escape · OptiLock 3000</h1><div class="sub">Zwei Türen – zwei Codes</div></header>
+<div class="bar" id="bar"></div>
+<main>
+
+<section class="box"><h2>🔒 OptiLock 3000 hat zugeschlagen!</h2><p>In den Ferien hat unsere Schule ein neues elektronisches Türschloss bekommen: den OptiLock 3000. Heute um 7:39 Uhr lief ein Update – seitdem hält sich das Schloss für eine Mathelehrkraft. Es hat die Tür von CO2 und die Glastür am Ende des Flurs verriegelt und lässt nur Leute durch, die Extremwertaufgaben beherrschen. Der Hausmeister kommt erst nach der Hofpause, und die Pausenbrötchen warten nicht ewig. Zum Glück hat der Hersteller die Notfall-Anleitung auf sechs Plakaten an unseren Wänden hinterlassen.</p><p><b>Euer Auftrag:</b> Öffnet beide Türen, bevor die Hofpause beginnt.</p></section>
+<section class="box goal" id="d1"><h2>🚪 Tür 1: die Tür von CO2</h2><p>OptiLock fragt nach einem <b>Wort aus 6 Buchstaben</b>: die Buchstaben der <b>richtigen HB und NB</b>, Station 1 bis 6.</p>
+<p><input id="c1" inputmode="text" style="font:inherit;font-size:1.6rem;letter-spacing:.3em;text-transform:uppercase;width:10em;padding:6px 10px;border:2px solid var(--line);border-radius:10px" maxlength="6" autocomplete="off"> <button class="pri" id="o1">öffnen</button></p><p class="fb" id="f1"></p></section>
+<section class="box goal" id="d2" style="display:none"><h2>✅ Tür 1 ist offen!</h2><p>Ihr steht im Flur – aber die Glastür am Ende ist auch verriegelt.</p>
+<p><b>Runde 2:</b> Teilt die sechs Aufgaben in der Gruppe auf und bestimmt jeweils den gesuchten Wert. Ordnet dann die <b>Stationsnummern</b> nach der Größe eurer Werte – <b>vom kleinsten zum größten</b>.</p>
+<h2>🚪 Tür 2: die Glastür</h2><p>OptiLock fragt nach einem <b>Zahlencode aus 6 Ziffern</b>.</p><p><input id="c2" inputmode="numeric" style="font:inherit;font-size:1.6rem;letter-spacing:.3em;text-transform:uppercase;width:10em;padding:6px 10px;border:2px solid var(--line);border-radius:10px" maxlength="6" autocomplete="off"> <button class="pri" id="o2">öffnen</button></p><p class="fb" id="f2"></p></section>
+<section id="inside" style="display:none"><section class="box goal"><h2>🎉 Ihr seid draußen!</h2><p>OptiLock meldet: „Extremwertaufgaben bestanden. Update wird zurückgesetzt.“ Vergleicht eure Rechnungen mit den Lösungen und helft dann einer anderen Gruppe – ohne die Codes zu verraten.</p></section><details class="box"><summary><b>Station 2: Zwei Zahlen mit fester Differenz (x = -5)</b></summary><p>P(x) = x(x + 10) = x² + 10x. P′(x) = 2x + 10 = 0 ⇒ x = −5; P″ = 2 > 0 ⇒ Minimum. Die Zahlen sind −5 und 5, das kleinste Produkt ist −25.</p></details><details class="box"><summary><b>Station 4: Glasscheibe im Halbkreisfenster (x = √2 ≈ 1,41)</b></summary><p>y = √(4 − x²), A(x) = 2x√(4 − x²). Trick: A² = 16x² − 4x⁴ maximieren: 32x − 16x³ = 0 ⇒ x = √2 ≈ 1,41. Scheibe 2√2 ≈ 2,83 m breit, √2 ≈ 1,41 m hoch, A = 4 m².</p></details><details class="box"><summary><b>Station 3: Oben offener Karton (a = 2)</b></summary><p>h = 4/a², O(a) = a² + 16/a. O′(a) = 2a − 16/a² = 0 ⇒ a³ = 8 ⇒ a = 2; O″(2) = 2 + 32/8 > 0 ⇒ Minimum. h = 1 dm, Materialverbrauch 12 dm².</p></details><details class="box"><summary><b>Station 5: Konzertkarten (x = 2,5)</b></summary><p>E(x) = (30 − 2x)(800 + 80x) = −160x² + 800x + 24 000. E′(x) = −320x + 800 = 0 ⇒ x = 2,5; E″ < 0 ⇒ Maximum. Preis 25 €, 1000 Besucher, Einnahmen 25 000 €.</p></details><details class="box"><summary><b>Station 6: Zylinder im Kegel (r = 4)</b></summary><p>h = 12 − 2r, V(r) = π(12r² − 2r³). V′(r) = π(24r − 6r²) = 0 ⇒ r = 4; V″(4) = π(24 − 48) < 0 ⇒ Maximum. h = 4 cm, V = 64π ≈ 201,1 cm³.</p></details><details class="box"><summary><b>Station 1: Zwei Gehege an der Hauswand (x = 20)</b></summary><p>A(x) = x(120 − 3x) = 120x − 3x². A′(x) = 120 − 6x = 0 ⇒ x = 20; A″ = −6 < 0 ⇒ Maximum. y = 60 m, Gesamtfläche 1200 m².</p></details></section>
+</main>
+<footer>Mathematik LK 11 · Extremwertaufgaben · Erstellt mit Claude</footer>
+<script>const DATA={"id": "escape1401", "title": "🔒 Escape · OptiLock 3000", "subtitle": "Zwei Türen – zwei Codes", "tasks": [], "schema": [["Skizze anfertigen", "Gegebene und veränderliche Größen eintragen, Variablen benennen."], ["Hauptbedingung aufstellen", "Formel für die Größe, die maximal oder minimal werden soll."], ["Nebenbedingung aufstellen", "Welcher Zusammenhang verknüpft die Variablen?"], ["Zielfunktion bilden", "Nebenbedingung nach einer Variablen umstellen und in die Hauptbedingung einsetzen."], ["Extremstellen berechnen", "Zielfunktion ableiten, notwendige Bedingung: Ableitung gleich null."], ["Art des Extremums prüfen, Ränder vergleichen", "Hinreichende Bedingung (zweite Ableitung oder Vorzeichenwechsel) und Randwerte."], ["Alle gesuchten Größen und Antwortsatz", "Alle gefragten Größen mit Einheit angeben."]]};</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s);const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,a={},h){const e=document.createElement(t);for(const k in a){if(k==='class')e.className=a[k];else e.setAttribute(k,a[k]);}if(h!==undefined)e.innerHTML=h;return e;}
+const KEY='ewa_'+DATA.id;
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+function fmt(x,d=2){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toLocaleString('de-DE',{maximumFractionDigits:d});}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace(',','.');if(s==='')return NaN;return Number(s);}
+
+function buildTimer(bar){
+  const w=el('span',{class:'timerwrap'});
+  const sel=el('select',{},'<option value="300">5 min</option><option value="420">7 min</option><option value="600">10 min</option><option value="900">15 min</option><option value="1200">20 min</option><option value="1800">30 min</option>');
+  sel.style.cssText='font:inherit;font-size:.9rem;padding:5px;border-radius:8px;border:1px solid var(--line)';
+  const d=el('span',{class:'timer'},'--:--');const b=el('button',{},'Timer starten');
+  let t=null,left=0;
+  function show(){d.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');d.classList.toggle('end',left<=0&&t!==null);}
+  b.onclick=()=>{if(t){clearInterval(t);t=null;b.textContent='Timer starten';d.textContent='--:--';d.classList.remove('end');return;}left=+sel.value;show();b.textContent='Stopp';t=setInterval(()=>{if(left>0)left--;show();},1000);};
+  w.append(el('span',{class:'muted'},'⏱ '),sel,' ',d,' ',b);bar.append(w);
+}
+
+function renderTasks(){
+  const host=$('#tasks');if(!host)return;
+  const filt=el('span');filt.innerHTML='<span class="muted">Niveau:</span> ';
+  const fs=['alle','★','★★','★★★'];
+  fs.forEach((f,i)=>{const b=el('button',{},f);if(i===0)b.classList.add('on');b.onclick=()=>{$$('button',filt).forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.task',host).forEach(t=>{t.style.display=(i===0||+t.dataset.s===i)?'':'none';});};filt.append(b,' ');});
+  const bar=$('#bar');bar.prepend(filt);
+  if(DATA.minTasks){const p=el('span',{class:'prog',id:'prog'});bar.append(p);}
+  bar.append(el('span',{class:'sp'}));
+  buildTimer(bar);
+  DATA.tasks.forEach((T,idx)=>{
+    const c=el('section',{class:'task',id:'t_'+T.id,'data-s':T.stars});
+    const st='★'.repeat(T.stars);
+    const th=el('div',{class:'th'});
+    th.innerHTML=`<span class="stars s${T.stars}">${st}</span><h3>${T.nr?'Aufgabe '+T.nr+': ':''}${T.title}</h3>`;
+    if(DATA.minTasks){const lb=el('label',{class:'done-lbl'});const cb=el('input',{type:'checkbox'});cb.checked=!!store[T.id];if(cb.checked)c.classList.add('done');cb.onchange=()=>{store[T.id]=cb.checked;c.classList.toggle('done',cb.checked);save();prog();};lb.append(cb,' erledigt');th.append(lb);}
+    c.append(th);
+    const tb=el('div',{class:'tb'});
+    const tx=el('div',{class:'txt'});const tt=el('div',{class:'t'},T.text||'');
+    if(T.parts){const ol=el('ol',{class:'parts'});T.parts.forEach(p=>{const li=el('li');li.innerHTML=`<b class="l">${p.l})</b><span>${p.t}</span>`;ol.append(li);});tt.append(ol);}
+    tx.append(tt);if(T.img){tx.append(el('img',{src:T.img,alt:'Skizze zu '+T.title}));}
+    tb.append(tx);
+    const tools=el('div',{class:'tools'});const panels=el('div');
+    function mk(label,cls,fill){const b=el('button',{},label);const p=el('div',{class:'panel '+cls});fill(p,b);b.onclick=()=>{p.classList.toggle('show');b.classList.toggle('on',p.classList.contains('show'));if(p.classList.contains('show')&&p._open)p._open();};tools.append(b);panels.append(p);return [b,p];}
+    if(T.hints&&T.hints.length){mk('💡 Hilfen','hint',(p)=>{let n=0;const list=el('div');const more=el('button',{},'Hilfe 1 zeigen');more.onclick=()=>{if(n<T.hints.length){list.append(el('div',{class:'h'},`<b>Hilfe ${n+1}:</b> ${T.hints[n]}`));n++;more.textContent=n<T.hints.length?`Hilfe ${n+1} zeigen`:'Alle Hilfen angezeigt';if(n>=T.hints.length)more.disabled=true;}};p.append(el('div',{class:'muted'},'Nimm nur so viel Hilfe, wie du brauchst: erst Hilfe 1 lesen und weiterrechnen.'),list,more);});}
+    if(T.explore){mk('📈 Ausprobieren','exp',(p)=>buildExplore(p,T.explore));}
+    if(T.check&&T.check.length){mk('✔ Ergebnis prüfen','chk',(p)=>{p.append(el('div',{class:'muted'},'Trage dein Ergebnis ein (Dezimalkomma ist erlaubt, auf zwei Nachkommastellen gerundet reicht).'));T.check.forEach(k=>{const r=el('div',{class:'row'});const i=el('input',{type:'text',inputmode:'decimal'});const f=el('span',{class:'fb'});const b=el('button',{},'prüfen');b.onclick=()=>{const v=parseNum(i.value);if(isNaN(v)){f.className='fb bad';f.textContent='Bitte eine Zahl eingeben.';return;}const tol=k.tol!==undefined?k.tol:Math.max(0.011,Math.abs(k.value)*0.005);if(Math.abs(v-k.value)<=tol){f.className='fb ok';f.textContent='✓ richtig';}else{f.className='fb bad';f.textContent='✗ noch nicht – prüfe deine Rechnung (oder nimm eine Hilfe).';}};i.addEventListener('keydown',e=>{if(e.key==='Enter')b.click();});r.append(el('span',{},k.label+' ='),i,el('span',{},k.unit||''),b,f);p.append(r);});});}
+    if(T.solution){mk('📄 Lösung','sol',(p)=>{p.innerHTML='<div class="muted">Vergleiche Schritt für Schritt mit deiner Lösung und markiere Fehler farbig im Heft.</div>'+T.solution;});}
+    tb.append(tools,panels);c.append(tb);host.append(c);
+  });
+  prog();
+}
+function prog(){const p=$('#prog');if(!p)return;const n=DATA.tasks.filter(t=>store[t.id]).length;p.textContent=`✓ ${n} erledigt (Ziel: mind. ${DATA.minTasks})`;p.style.color=n>=DATA.minTasks?'var(--ok)':'var(--ink)';}
+
+function buildExplore(p,E){
+  const ctl=el('div',{class:'ctl'});
+  const r=el('input',{type:'range',min:E.min,max:E.max,step:E.step,value:E.start!==undefined?E.start:E.min});
+  const out=el('span',{class:'val'});
+  ctl.append(el('span',{},E.varLabel+':'),r,out);
+  const cv=el('canvas',{width:1280,height:520});
+  const clr=el('button',{},'Punkte löschen');
+  p.append(el('div',{class:'muted'},E.note||'Verschiebe den Regler. Jeder Wert wird als Punkt eingetragen – wie bei der Papierschachtel.'),ctl,cv,clr);
+  const fn=new Function(E.argName||'x','return ('+E.fn+');');
+  const pts=new Map();
+  function draw(){const g=cv.getContext('2d');const W=cv.width,H=cv.height,L=110,R=30,T=30,B=70;g.clearRect(0,0,W,H);
+    g.strokeStyle='#ccd3df';g.lineWidth=2;g.font='24px Segoe UI, sans-serif';g.fillStyle='#5b6578';
+    const x0=+E.min,x1=+E.max;const y0=E.ymin!==undefined?E.ymin:0;const y1=E.ymax;
+    const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>H-B-(y-y0)/(y1-y0)*(H-T-B);
+    g.beginPath();g.moveTo(L,T);g.lineTo(L,H-B);g.lineTo(W-R,H-B);g.stroke();
+    for(let k=0;k<=5;k++){const xv=x0+(x1-x0)*k/5;g.fillText(fmt(xv,1),X(xv)-14,H-B+32);const yv=y0+(y1-y0)*k/5;g.fillText(fmt(yv,(y1-y0)<20?1:0),8,Y(yv)+8);g.strokeStyle='#eef1f6';g.beginPath();g.moveTo(L,Y(yv));g.lineTo(W-R,Y(yv));g.stroke();}
+    g.fillStyle='#1d2433';g.fillText(E.varLabel,W-R-g.measureText(E.varLabel).width,H-12);g.fillText(E.yLabel,L+10,T-4);
+    g.fillStyle='#1f5fbf';for(const [x,y] of pts){if(isFinite(y)&&y>=y0&&y<=y1){g.beginPath();g.arc(X(x),Y(y),7,0,7);g.fill();}}
+    const cx=+r.value,cy=fn(cx);if(isFinite(cy)){g.fillStyle='#c62828';g.beginPath();g.arc(X(cx),Y(Math.max(y0,Math.min(y1,cy))),10,0,7);g.fill();}
+  }
+  function upd(){const x=+r.value,y=fn(x);pts.set(x,y);out.textContent=`${E.varLabel} = ${fmt(x,2)} ${E.xUnit||''}  →  ${E.yLabel} = ${isFinite(y)?fmt(y,2):'–'} ${E.yUnit||''}`;draw();}
+  r.oninput=upd;clr.onclick=()=>{pts.clear();upd();};p._open=upd;upd();
+}
+
+function renderSchema(){const h=$('#schema');if(!h)return;h.innerHTML='<h2>Lösungsschema für Extremwertaufgaben</h2><ol>'+DATA.schema.map(s=>`<li><b>${s[0]}.</b> <span>${s[1]}</span></li>`).join('')+'</ol>';}
+document.addEventListener('DOMContentLoaded',()=>{renderSchema();renderTasks();if(window.extraInit)window.extraInit();});
+</script>
+<script>
+const H1='145e0c2244a08cc05016a4886d7f6b1fc1c1315440045fa8b6ebfb97049d12e6', H2='0fbc79abbdaa7fbbeee6edd385507d928a0681d71ba75ddc717e3efe559ebbfc';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+window.extraInit=function(){
+ function lock(inpId,btnId,fbId,H,ok){const i=document.getElementById(inpId),f=document.getElementById(fbId);
+  async function go(){const v=i.value.trim().toUpperCase();
+   if((await sha(v))===H){ok();}else{f.className='fb bad';f.textContent='Die Tür bleibt zu. Prüft eure Eingabe noch einmal.';}}
+  document.getElementById(btnId).onclick=go;i.addEventListener('keydown',e=>{if(e.key==='Enter')go();});}
+ lock('c1','o1','f1',H1,()=>{document.getElementById('d1').style.display='none';document.getElementById('d2').style.display='block';});
+ lock('c2','o2','f2',H2,()=>{document.getElementById('d2').style.display='none';document.getElementById('inside').style.display='block';});
+};
+</script>
+</body></html>
