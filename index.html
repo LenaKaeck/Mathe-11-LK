@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physik Klasse 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#24402F; --bg-2:#1B3323; --chalk:#F3EFE3; --chalk-dim:#C9D6C4;
+    --yellow:#E8C25B; --coral:#E2836B; --green:#93C08C; --blue:#89B7CB;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,0.035) 0, transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(255,255,255,0.03) 0, transparent 40%),
+      linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    font-family:'Space Grotesk', sans-serif; color:var(--chalk); padding:48px 20px;
+  }
+  .wrap{max-width:880px;margin:0 auto;}
+  header{margin-bottom:40px;}
+  h1{font-family:'Kalam',cursive;font-weight:700;font-size:clamp(2.2rem,6vw,3.2rem);margin:0 0 10px;transform:rotate(-0.5deg);}
+  .sub{color:var(--chalk-dim);max-width:56ch;line-height:1.6;margin:0;}
+  .section + .section{margin-top:44px;}
+  .section-title{
+    font-family:'Kalam',cursive;font-weight:700;font-size:1.7rem;margin:0 0 6px;padding-bottom:8px;
+    border-bottom:1.5px dashed rgba(243,239,227,0.25);
+  }
+  .hours{color:var(--chalk-dim);font-size:.85rem;margin:0 0 16px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;}
+  .card{
+    display:flex;flex-direction:column;
+    background:repeating-linear-gradient(45deg,#8a5a34,#8a5a34 6px,#7a4c2b 6px,#7a4c2b 12px);
+    border-radius:18px;padding:8px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:transform .12s;
+  }
+  .card:hover{transform:translateY(-3px);}
+  .card.test{background:repeating-linear-gradient(45deg,#b3392f,#b3392f 6px,#9c2f27 6px,#9c2f27 12px);box-shadow:0 0 0 3px var(--coral),var(--shadow);}
+  .card.test .card-inner{background:radial-gradient(ellipse at 30% 0%,rgba(255,255,255,0.08),transparent 60%),#5c1f1b;}
+  .card.test .tag{background:var(--coral);}
+  .section-title.test{color:var(--coral);}
+  .card:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+  .card-inner{
+    background:radial-gradient(ellipse at 30% 0%,rgba(255,255,255,0.05),transparent 60%),var(--bg-1);
+    border-radius:12px;padding:22px 20px;flex:1;display:flex;flex-direction:column;gap:10px;
+  }
+  .tag{font-size:.72rem;color:var(--bg-1);background:var(--yellow);border-radius:5px;padding:2px 8px;align-self:flex-start;font-weight:700;}
+  .card h2{font-family:'Kalam',cursive;font-size:1.5rem;margin:4px 0 0;}
+  .card p{color:var(--chalk-dim);font-size:.9rem;line-height:1.5;margin:0;flex:1;}
+  .play{font-weight:700;font-size:.9rem;color:var(--yellow);display:flex;gap:6px;}
+  .play::after{content:"→";transition:transform .12s;}
+  .card:hover .play::after{transform:translateX(3px);}
+  .placeholder{
+    border:1.5px dashed rgba(243,239,227,0.25);border-radius:18px;padding:22px 20px;display:flex;
+    align-items:center;justify-content:center;text-align:center;color:var(--chalk-dim);font-size:.9rem;min-height:110px;
+  }
+  .back{display:inline-block;margin-bottom:20px;color:var(--yellow);text-decoration:none;font-size:.9rem;}
+  footer{margin-top:44px;color:var(--chalk-dim);font-size:.82rem;text-align:center;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Physik Klasse 8</h1>
+      <p class="sub">Spiele und Übungen, geordnet nach den Themen des Rahmenplans.</p>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Wechselwirkung – Licht</h2>
+      <p class="hours">ca. 10 Unterrichtsstunden</p>
+      <div class="grid"><div class="placeholder">Hier kommt bald etwas hin</div></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Materie – Elektrische Ladung</h2>
+      <p class="hours">ca. 10 Unterrichtsstunden</p>
+      <div class="grid">
+        <a class="card" href="ladung-escape.html">
+          <div class="card-inner">
+            <span class="tag">Escape Room · 8 Min.</span>
+            <h2>Das Labor von Dr. Coulomb</h2>
+            <p>Wiederholung zum Stundenbeginn: Ladungsarten, Reiben, Atombau, Influenz und Elektroskop &mdash; gemeinsam den Raum lösen.</p>
+            <span class="play">Spielen</span>
+          </div>
+        </a>
+
+        <a class="card" href="feldlinien.html">
+          <div class="card-inner">
+            <span class="tag">Simulation</span>
+            <h2>Feldlinien erforschen</h2>
+            <p>Ladungen auf die Fläche ziehen, den Verlauf der Feldlinien beobachten und mit der Probeladung die Kraftrichtung erforschen.</p>
+            <span class="play">Ausprobieren</span>
+          </div>
+        </a>
+
+        <a class="card" href="schrottplatz-kran.html">
+          <div class="card-inner">
+            <span class="tag">Mystery · 4–5 Min.</span>
+            <h2>Der Schrottplatz-Kran</h2>
+            <p>Warum benutzt Ben einen Elektromagneten und keinen Dauermagneten? Karten ordnen und eine Erklärung finden.</p>
+            <span class="play">Ausprobieren</span>
+          </div>
+        </a>
+
+        <a class="card" href="weihnachts-jeopardy.html">
+          <div class="card-inner">
+            <span class="tag">Spiel · Gruppen</span>
+            <h2>Weihnachts-Jeopardy</h2>
+            <p>Wiederholung in Gruppen: Ladung, Feld, Leiter und Kabel, Strom und Spannung &mdash; plus Weihnachtsphysik.</p>
+            <span class="play">Spielen</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Kontext – Warum fließt Strom durch Kabel?</h2>
+      <p class="hours">ca. 4 Unterrichtsstunden</p>
+      <div class="grid">
+        <a class="card" href="metallgitter.html">
+          <div class="card-inner">
+            <span class="tag">Simulation</span>
+            <h2>Metallgitter – Wie leitet ein Draht?</h2>
+            <p>Ins Innere eines Drahts schauen: Was passiert mit den freien Elektronen, wenn die Enden geladen sind? Und warum leitet Kunststoff nicht?</p>
+            <span class="play">Ausprobieren</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title test">Testvorbereitung</h2>
+      <p class="hours">Elektrische Ladung und elektrischer Strom</p>
+      <div class="grid">
+        <a class="card test" href="testvorbereitung-elektrizitaet.html">
+          <div class="card-inner">
+            <span class="tag">Für den Test lernen</span>
+            <h2>Fit für den Test: Elektrische Ladung und elektrischer Strom</h2>
+            <p>Vier Kapitel mit Erklärungen und über 70 Aufgaben, Probetest mit Auswertung und Spickzettel zum Ausdrucken.</p>
+            <span class="play">Lernen</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">System – Stromkreise</h2>
+      <p class="hours">ca. 12 Unterrichtsstunden</p>
+      <div class="grid">
+        <a class="card" href="Simulation_Strom_Spannung.html">
+          <div class="card-inner">
+            <span class="tag">Simulation</span>
+            <h2>Stromstärke und Spannung</h2>
+            <p>Elektronen zählen, den Wasserkreislauf erkunden und im Stromkreis Spannung und Stromstärke messen.</p>
+            <span class="play">Ausprobieren</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Energie – Temperatur und Wärme</h2>
+      <p class="hours">ca. 24 Unterrichtsstunden</p>
+      <div class="grid"><div class="placeholder">Hier kommt bald etwas hin</div></div>
+    </section>
+
+    <footer>Physik Klasse 8 &middot; Themen nach Rahmenplan Physik, Jahrgangsstufe 8</footer>
+  </div>
+</body>
+</html>
