@@ -106,7 +106,7 @@ function renderTasks(){
   const bar=$('#bar');bar.prepend(filt);
   if(DATA.minTasks){const p=el('span',{class:'prog',id:'prog'});bar.append(p);}
   bar.append(el('span',{class:'sp'}));
-  buildTimer(bar);
+
   DATA.tasks.forEach((T,idx)=>{
     const c=el('section',{class:'task',id:'t_'+T.id,'data-s':T.stars});
     const st='★'.repeat(T.stars);
@@ -164,7 +164,7 @@ window.addEventListener('load',()=>{
  const ts=[...document.querySelectorAll('.task')];
  if(id&&document.getElementById('t_'+id)){ts.forEach(t=>t.style.display=t.id==='t_'+id?'':'none');
    const h=document.querySelector('#t_'+id+' .tools button');if(h)h.click();
-   document.querySelector('#bar > span').style.display='none';}
+   document.getElementById('bar').style.display='none';}
  else document.getElementById('allhint').style.display='block';
 });
 </script>
